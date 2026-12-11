@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090f1d">
+<meta name="description" content="XZ PvP — Dansk FiveM PvP. Rent skill, højt tempo og fair play.">
+<title>XZ PvP — Fight for the Win</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080e1a;--panel:rgba(13,23,42,.78);--line:rgba(255,255,255,.12);--text:#f7f8fc;--muted:#aab5c7;--accent:#ff563e;--cyan:#5eead4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:fixed;inset:0 0 auto;z-index:10;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(7,13,25,.72);backdrop-filter:blur(18px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:3px}.brand-mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:var(--accent);box-shadow:0 8px 24px #ff563e55;font-family:'Barlow Condensed';font-size:23px}.brand span:last-child{font-size:18px}.links{display:flex;gap:32px;align-items:center}.links a{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#c5ccda;transition:.2s}.links a:hover,.links a.active{color:white}.links a.active:after{content:"";display:block;width:22px;height:2px;background:var(--accent);margin:8px auto -10px}.actions{display:flex;gap:10px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:11px;font-size:12px;font-weight:800;letter-spacing:.3px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--accent);border-color:var(--accent);box-shadow:0 10px 28px #ff563e30}.btn-primary:hover{box-shadow:0 14px 34px #ff563e55}.btn-glass{background:rgba(255,255,255,.06)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:9px 12px;font-size:19px}
+.hero{min-height:790px;display:flex;align-items:center;position:relative;overflow:hidden;padding:130px 0 90px;background-image:linear-gradient(90deg,rgba(5,11,22,.76),rgba(5,11,22,.24) 72%),linear-gradient(0deg,#080e1a 0,transparent 30%),url("xz-pvp-background.webp");background-size:cover;background-position:center 58%;background-repeat:no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,22,.86),rgba(5,11,22,.25) 70%),linear-gradient(0deg,#080e1a 0,transparent 35%);z-index:1}
+.skyline{display:none;position:absolute;right:-2%;bottom:0;width:78%;height:68%;opacity:.55;filter:blur(1px);background:linear-gradient(0deg,#111d30 0 15%,transparent 15%);clip-path:polygon(0 100%,0 66%,4% 66%,4% 46%,9% 46%,9% 72%,14% 72%,14% 35%,20% 35%,20% 60%,25% 60%,25% 20%,31% 20%,31% 62%,37% 62%,37% 43%,43% 43%,43% 70%,49% 70%,49% 30%,54% 30%,54% 64%,60% 64%,60% 47%,66% 47%,66% 73%,72% 73%,72% 38%,78% 38%,78% 66%,84% 66%,84% 50%,90% 50%,90% 75%,95% 75%,95% 56%,100% 56%,100% 100%)}
+.glow{position:absolute;width:480px;height:480px;border-radius:50%;right:12%;top:10%;background:#ff826b22;filter:blur(65px)}
+.hero-content{position:relative;z-index:2;max-width:640px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:2px;background:var(--cyan)}h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(72px,10vw,128px);line-height:.83;letter-spacing:1px;text-transform:uppercase;margin:22px 0 25px;max-width:670px}h1 em{font-style:normal;color:var(--accent)}.hero p{max-width:490px;color:#c2ccdb;line-height:1.9;font-size:15px;margin:0 0 30px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}.hero-note{margin-top:42px;display:flex;align-items:center;gap:13px;color:#b6c0d0;font-size:11px;font-weight:700;letter-spacing:.8px}.live-dot{width:8px;height:8px;border-radius:50%;background:#5ee6a5;box-shadow:0 0 0 5px #5ee6a522}
+.stats{position:relative;z-index:2;margin-top:-1px;background:#0b1424;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0}.stat{padding:5px 30px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{font-family:'Barlow Condensed';font-size:32px;letter-spacing:1px}.stat span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+section{padding:105px 0}.section-head{max-width:650px;margin-bottom:42px}.kicker{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}.section-head h2{font-family:'Barlow Condensed';font-size:clamp(42px,6vw,66px);line-height:.95;text-transform:uppercase;margin:13px 0}.section-head p{color:var(--muted);line-height:1.8;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));min-height:220px;transition:.25s}.feature:hover{transform:translateY(-5px);border-color:#ff563e77}.feature-icon{width:43px;height:43px;border-radius:12px;background:#ff563e1b;color:var(--accent);display:grid;place-items:center;font-size:20px;margin-bottom:23px}.feature h3{margin:0 0 10px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.rules-area{background:#0b1424}.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rule{display:flex;gap:17px;padding:23px;border:1px solid var(--line);border-radius:15px;background:#101c30}.rule-num{font-family:'Barlow Condensed';font-size:29px;color:var(--accent)}.rule h3{font-size:14px;margin:2px 0 7px}.rule p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.join{padding:90px 0}.join-card{position:relative;overflow:hidden;padding:55px;border-radius:24px;border:1px solid #ffffff20;background:radial-gradient(ellipse at 85% 0%,#ff563e40,transparent 45%),linear-gradient(120deg,#17263e,#101a2d)}.join-card h2{font-family:'Barlow Condensed';font-size:clamp(45px,7vw,76px);line-height:.9;text-transform:uppercase;margin:12px 0}.join-card p{color:#bdc8d8;max-width:510px;font-size:14px;line-height:1.8;margin-bottom:25px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#8290a5;font-size:11px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:white}
+
+.login-modal{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:rgba(2,7,15,.78);backdrop-filter:blur(10px)}
+.login-modal.open{display:grid}.login-box{position:relative;width:min(430px,100%);padding:32px;border:1px solid var(--line);border-radius:20px;background:#101b2e;box-shadow:0 25px 90px #0009}
+.login-close{position:absolute;right:17px;top:14px;border:0;background:transparent;color:#aab5c7;font-size:25px;cursor:pointer}
+.login-box h2{font-family:'Barlow Condensed';font-size:42px;text-transform:uppercase;margin:8px 0}
+.login-box>p{color:var(--muted);font-size:13px;line-height:1.7}
+.login-box label{display:block;color:#d9e0eb;font-size:11px;font-weight:800;letter-spacing:.8px;margin:17px 0 7px}
+.login-box input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#091324;color:white;font:inherit;outline:none}
+.login-box input:focus{border-color:var(--accent)}
+.login-box .btn{width:100%;margin-top:20px}
+.demo-note{margin-top:15px;padding:11px 12px;border-radius:9px;background:#ffb84d14;color:#ffd18a;font-size:11px;line-height:1.6}
+.login-status{margin-top:13px;color:var(--cyan);font-size:12px;line-height:1.6;min-height:18px}
+.user-pill{display:none;color:var(--cyan);font-size:11px;font-weight:800;padding:10px 12px;border:1px solid #5eead455;border-radius:10px}
+
+
+.discord-login{width:min(460px,100%);padding:30px 28px 26px;text-align:center;border-right:1px solid rgba(255,255,255,.09);background:linear-gradient(145deg,#192947,#14233e)}
+.discord-login .login-close{right:14px;top:10px}
+.discord-login-copy{color:#aebbd2;font-size:14px;line-height:1.75;margin:0 auto 28px;max-width:350px}
+.discord-login-button{width:100%;min-height:57px;border:0;border-radius:999px;background:#5865f2;color:#fff;font:800 14px Manrope,Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:.2s}
+.discord-login-button:hover{background:#4752d9;transform:translateY(-2px);box-shadow:0 12px 30px #5865f255}
+.discord-login-button svg{width:23px;height:23px;fill:currentColor}
+.discord-login-foot{margin:17px auto 0;color:#aebbd2;font-size:12px;line-height:1.7;max-width:340px}
+.discord-login-foot a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:760px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 24px;background:#0b1424;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.links.open{display:flex}.actions .btn-glass{display:none}.menu-toggle{display:block}.nav{height:68px}.hero{min-height:730px;padding-top:115px}.skyline{width:110%;opacity:.3}.features{grid-template-columns:1fr}.rules-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr;gap:18px}.stat{border:0;padding:0!important}.join-card{padding:34px 25px}section{padding:76px 0}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#hjem"><span class="brand-mark">X</span><span>XZ PvP</span></a>
+  <nav class="links" id="navlinks"><a class="active" href="#hjem">HJEM</a><a href="#omkring">OM XZ PvP</a><a href="#regler">REGLER</a><a href="#donation">DONATION</a></nav>
+  <div class="actions"><a class="btn btn-glass" href="#login">Login</a><a class="btn btn-primary" href="#discord">Discord ↗</a><button class="menu-toggle" id="menu" aria-label="Åbn menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="hjem"><div class="glow"></div><div class="skyline"></div><div class="wrap"><div class="hero-content">
+  <div class="eyebrow">Dansk FiveM PvP</div>
+  <h1>Fight for<br>the <em>win.</em></h1>
+  <p>Rent skill. Højt tempo. Fair play. XZ PvP er skabt til spillere, der vil konkurrere, udvikle sig og være en del af et stærkt dansk PvP-community.</p>
+  <div class="hero-buttons"><a class="btn btn-primary" href="#discord">Join Discord <span>↗</span></a><a class="btn btn-glass" href="#omkring">Sådan joiner du <span>→</span></a></div>
+  <div class="hero-note"><span class="live-dot"></span> ET COMMUNITY BYGGET TIL KONKURRENCE</div>
+</div></div></section>
+<div class="stats"><div class="wrap stats-grid"><div class="stat"><strong>100%</strong><span>Fokus på fair play</span></div><div class="stat"><strong>DK</strong><spanDansk community</span></div><div class="stat"><strong>XZ PvP</strong><span>Fight for the win</span></div></div></div>
+<section id="omkring"><div class="wrap"><div class="section-head"><div class="kicker">Hvorfor XZ PvP?</div><h2>Spil med attitude.<br>Respekt med stil.</h2><p>Her handler det om at blive bedre, spille fair og skabe gode kampe. Vi arbejder på et community, hvor både nye og erfarne spillere kan føle sig velkomne.</p></div>
+<div class="features">
+ <article class="feature"><div class="feature-icon">⚡</div><h3>Højt tempo</h3><p>Kom hurtigt i gang, find dine modstandere og mærk intensiteten i hver kamp.</p></article>
+ <article class="feature"><div class="feature-icon">◈</div><h3>Fair konkurrence</h3><p>Respekt for modstanderen og fair play er grundlaget for et stærkt PvP-community.</p></article>
+ <article class="feature"><div class="feature-icon">✦</div><h3>Dansk fællesskab</h3><p>Mød andre spillere, få hjælp og vær med til at forme XZ PvP's fremtid.</p></article>
+</div></div></section>
+<section class="rules-area" id="regler"><div class="wrap"><div class="section-head"><div class="kicker">XZ PvP · Serverregler</div><h2>Spil fair. Kæmp hårdt.</h2><p>For at sikre en fair og sjov PvP-oplevelse for alle skal reglerne overholdes. “Jeg kendte ikke reglerne” fritager ikke for ansvar. Staff vurderer regelbrud ud fra situationen og beviser.</p></div>
+<div class="rules-grid">
+ <article class="rule"><div class="rule-num">01</div><div><h3>Ingen cheats eller hacks</h3><p>Brug af aimbot, wallhack, triggerbot, scripts, modmenuer eller andre ulovlige hjælpemidler er forbudt.</p></div></article>
+ <article class="rule"><div class="rule-num">02</div><div><h3>Ingen exploits eller bug abuse</h3><p>Det er forbudt at udnytte fejl, glitches eller utilsigtede mekanikker for at få en unfair fordel. Rapportér fejl til staff.</p></div></article>
+ <article class="rule"><div class="rule-num">03</div><div><h3>Ingen teaming</h3><p>Hvis serverens game mode er solo/free-for-all, må du ikke samarbejde med andre spillere for at vinde kampe eller eliminere modstandere.</p></div></article>
+ <article class="rule"><div class="rule-num">04</div><div><h3>Ingen ghosting eller streamsniping</h3><p>Brug ikke streams, Discord eller andre eksterne oplysninger til at finde eller følge modstanderes positioner.</p></div></article>
+ <article class="rule"><div class="rule-num">05</div><div><h3>Respektfuld opførsel</h3><p>Ingen chikane, diskrimination, trusler, doxxing eller gentagen målrettet provokation. Hold trash talk på et respektfuldt niveau.</p></div></article>
+ <article class="rule"><div class="rule-num">06</div><div><h3>Ingen spam eller reklame</h3><p>Undgå spam, flooding, mic-spam og reklame for andre servere eller communities uden tilladelse.</p></div></article>
+ <article class="rule"><div class="rule-num">07</div><div><h3>Ingen misbrug af fejl eller bugs</h3><p>Du må ikke bevidst ødelægge kampe, blokere gameplay eller forhindre andre i at spille normalt.</p></div></article>
+ <article class="rule"><div class="rule-num">08</div><div><h3>Følg staff og brug tickets</h3><p>Respektér staffens anvisninger. Hvis du er uenig i en afgørelse, så opret en ticket og fremlæg dine beviser roligt.</p></div></article>
+ <article class="rule"><div class="rule-num">09</div><div><h3>Ingen falske reports</h3><p>Indsend kun reports med ærlige oplysninger. Bevidst falske anklager eller manipulerede beviser kan føre til straf.</p></div></article>
+ <article class="rule"><div class="rule-num">10</div><div><h3>Fair brug af serveren</h3><p>Forsøg ikke at omgå bans, begrænsninger eller serverens sikkerhedssystemer. Brug kun tilladte funktioner og indstillinger.</p></div></article>
+</div></div></section>
+<section class="join" id="donation"><div class="wrap"><div class="join-card"><div class="kicker">Bliv en del af holdet</div><h2>Ready to<br>fight?</h2><p>Hop ind på vores Discord, mød communityet og få de seneste nyheder om XZ PvP, events og serveren.</p><a class="btn btn-primary" id="discord" href="https://discord.gg/agm43YFzUf" target="_blank" rel="noopener">Join vores Discord ↗</a></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#hjem"><span class="brand-mark">X</span><span>XZ PvP</span></a><span>© 2026 XZ PvP. Fight fair. Play hard.</span><div class="footer-links"><a href="#omkring">Om XZ PvP</a><a href="#regler">Regler</a><a href="#donation">Donation</a><a href="https://discord.gg/agm43YFzUf">Discord</a></div></div></footer>
+
+<div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+ <div class="login-box discord-login">
+  <button class="login-close" id="loginClose" aria-label="Luk">×</button>
+  <div class="kicker" style="margin-bottom:18px">XZ PvP · PLAYER LOGIN</div>
+  <h2 id="loginTitle" style="font-size:38px;margin-bottom:12px">LOGIN MED DISCORD</h2>
+  <p class="discord-login-copy">Log ind med din Discord-konto for at se din profil, spilletid og status på XZ PvP.</p>
+  <button class="discord-login-button" id="discordLoginButton" type="button">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.73 5.1A18.2 18.2 0 0 0 15.2 3.7l-.56 1.14a16.7 16.7 0 0 0-5.28 0L8.8 3.7A18.2 18.2 0 0 0 4.27 5.1C1.4 9.35.62 13.5 1.01 17.6a18.3 18.3 0 0 0 5.56 2.8l1.2-1.96c-.66-.24-1.3-.55-1.9-.91l.46-.36c3.67 1.7 7.65 1.7 11.28 0l.47.36c-.6.36-1.24.67-1.9.91l1.2 1.96a18.3 18.3 0 0 0 5.56-2.8c.46-4.75-.78-8.86-3.21-12.5ZM8.5 14.9c-1.1 0-2-1-2-2.22s.88-2.22 2-2.22 2.02 1 2 2.22c0 1.22-.88 2.22-2 2.22Zm7 0c-1.1 0-2-1-2-2.22s.88-2.22 2-2.22 2.02 1 2 2.22c0 1.22-.88 2.22-2 2.22Z"/></svg>
+   Fortsæt med Discord
+  </button>
+  <p class="discord-login-foot">Har du ikke adgang endnu? <a href="https://discord.gg/agm43YFzUf" target="_blank" rel="noopener">Join Discord</a> og start med at spille.</p>
+  <div class="login-status" id="loginStatus" aria-live="polite"></div>
+ </div>
+</div>
+
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+if(menu&&links){menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));}
+const loginModal=document.getElementById('loginModal');
+const loginButton=document.querySelector('.actions a[href="#login"]');
+const loginClose=document.getElementById('loginClose');
+const discordLoginButton=document.getElementById('discordLoginButton');
+const loginStatus=document.getElementById('loginStatus');
+function showLogin(){loginModal.classList.add('open');}
+function closeLogin(){loginModal.classList.remove('open');}
+if(loginButton)loginButton.addEventListener('click',e=>{e.preventDefault();showLogin();});
+if(loginClose)loginClose.addEventListener('click',closeLogin);
+if(loginModal)loginModal.addEventListener('click',e=>{if(e.target===loginModal)closeLogin();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&loginModal.classList.contains('open'))closeLogin();});
+if(discordLoginButton){
+ discordLoginButton.addEventListener('click',()=>{
+   // The server-side OAuth endpoint must be configured before this can authenticate users.
+   window.location.href='/auth/discord';
+ });
+}
+</script>
+</body></html>
